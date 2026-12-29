@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      name="description"
+      content="Навчальна сторінка адміністрування каталогу TechCatalog: таблиця пристроїв і форма додавання нового елемента.">
+    <meta name="author" content="Тарасенко Станіслав Віталійович">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="css/main.css">
+    <title>Адміністрування каталогу — TechCatalog</title>
+  </head>
+  <body id="top">
+    <header class="site-header">
+      <p class="site-brand"><strong>TechCatalog</strong> — каталог гаджетів та техніки (Варіант 9)</p>
+      <nav class="site-nav" aria-label="Основна навігація">
+        <ul class="site-nav__list">
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="details.html">Деталі пристрою</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="about.html">Про проєкт</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content" class="site-main">
+      <h1>Адміністрування каталогу</h1>
+      <p class="notice">
+        <strong>Увага:</strong> ця сторінка є навчальною імітацією адміністративного
+        інтерфейсу. Посилання лише у підвалі та вбудована перевірка полів у браузері не
+        захищають дані — справжня автентифікація, перевірка прав доступу та остаточна
+        валідація завжди виконуються на сервері.
+      </p>
+
+      <nav class="page-nav" aria-label="На цій сторінці">
+        <ul class="page-nav__list">
+          <li class="page-nav__item"><a class="page-nav__link" href="#catalog-table">Позиції каталогу</a></li>
+          <li class="page-nav__item"><a class="page-nav__link" href="#add-device">Додати пристрій</a></li>
+          <li class="page-nav__item"><a class="page-nav__link" href="#contacts">Контакти</a></li>
+        </ul>
+      </nav>
+
+      <section id="catalog-table" class="content-section" aria-labelledby="catalog-table-heading">
+        <h2 id="catalog-table-heading">Позиції каталогу</h2>
+        <p>
+          На цьому статичному етапі курсу кожне посилання «Редагувати» відкриває навчальну
+          форму редагування, заповнену даними базової моделі <strong>Samsung Galaxy S24</strong>.
+        </p>
+
+        <table class="data-table">
+          <caption>Елементи каталогу TechCatalog</caption>
+          <thead>
+            <tr>
+              <th scope="col">Назва</th>
+              <th scope="col">Код моделі</th>
+              <th scope="col">Категорія</th>
+              <th class="data-table__num" scope="col">Ціна, грн</th>
+              <th scope="col">Наявність</th>
+              <th scope="col">Дії</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Samsung Galaxy S24</th>
+              <td><code>SM-S921B</code></td>
+              <td>Смартфон</td>
+              <td class="data-table__num"><data value="32999">32 999.00</data></td>
+              <td>Є в наявності</td>
+              <td><a href="admin-edit.html">Редагувати Samsung Galaxy S24</a></td>
+            </tr>
+            <tr>
+              <th scope="row">Apple MacBook Air 13 (M3)</th>
+              <td><code>AP-MRXV3</code></td>
+              <td>Ноутбук</td>
+              <td class="data-table__num"><data value="51999">51 999.00</data></td>
+              <td>Є в наявності</td>
+              <td><a href="admin-edit.html">Редагувати Apple MacBook Air 13 (M3)</a></td>
+            </tr>
+            <tr>
+              <th scope="row">Sony WH-1000XM5</th>
+              <td><code>SN-WH1000</code></td>
+              <td>Навушники</td>
+              <td class="data-table__num"><data value="14999">14 999.00</data></td>
+              <td>Є в наявності</td>
+              <td><a href="admin-edit.html">Редагувати Sony WH-1000XM5</a></td>
+            </tr>
+            <tr>
+              <th scope="row">Apple Watch Series 9</th>
+              <td><code>AP-MR993</code></td>
+              <td>Смартгодинник</td>
+              <td class="data-table__num"><data value="17499">17 499.00</data></td>
+              <td>Немає в наявності</td>
+              <td><a href="admin-edit.html">Редагувати Apple Watch Series 9</a></td>
+            </tr>
+            <tr>
+              <th scope="row">Samsung Galaxy Tab S9</th>
+              <td><code>SM-X710N</code></td>
+              <td>Планшет</td>
+              <td class="data-table__num"><data value="31999">31 999.00</data></td>
+              <td>Є в наявності</td>
+              <td><a href="admin-edit.html">Редагувати Samsung Galaxy Tab S9</a></td>
+            </tr>
+            <tr>
+              <th scope="row">JBL Charge 5</th>
+              <td><code>JBL-CHG5</code></td>
+              <td>Портативна колонка</td>
+              <td class="data-table__num"><data value="6499">6 499.00</data></td>
+              <td>Є в наявності</td>
+              <td><a href="admin-edit.html">Редагувати JBL Charge 5</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="add-device" class="content-section prose" aria-labelledby="add-device-heading">
+        <h2 id="add-device-heading">Додати пристрій</h2>
+        <p>
+          За змістом операція створення нового запису потребує методу <code>POST</code> (а для
+          завантаження файлу ще й <code>enctype="multipart/form-data"</code>). Оскільки
+          статичний сервер Live Server не обробляє <code>POST</code>, форму тимчасово
+          налаштовано на <code>GET</code> для спостереження переданих параметрів в адресному
+          рядку та DevTools.
+        </p>
+
+        <form class="form" id="device-form" action="admin.html" method="get" autocomplete="off">
+          <fieldset class="form__group">
+            <legend class="form__legend">Основні дані</legend>
+
+            <p class="form__row">
+              <label class="form__label" for="item-title">Назва пристрою:</label>
+              <input class="form__control"
+                type="text"
+                id="item-title"
+                name="title"
+                required
+                minlength="2"
+                maxlength="100"
+                aria-describedby="item-title-hint">
+            </p>
+            <p class="form__hint" id="item-title-hint">Обов’язкове поле, від 2 до 100 символів.</p>
+
+            <p class="form__row">
+              <label class="form__label" for="item-model">Код моделі:</label>
+              <input class="form__control"
+                type="text"
+                id="item-model"
+                name="modelCode"
+                required
+                pattern="[A-Z]{2,3}-[A-Z0-9]{3,6}"
+                aria-describedby="item-model-hint">
+            </p>
+            <p class="form__hint" id="item-model-hint">
+              Формат: 2–3 великі латинські літери, дефіс і 3–6 великих латинських літер або
+              цифр, наприклад SM-S921B.
+            </p>
+
+            <p class="form__row">
+              <label class="form__label" for="item-category">Категорія:</label>
+              <select class="form__control" id="item-category" name="category" required>
+                <option value="">Оберіть категорію</option>
+                <option value="smartphone">Смартфон</option>
+                <option value="laptop">Ноутбук</option>
+                <option value="headphones">Навушники</option>
+                <option value="smartwatch">Смартгодинник</option>
+                <option value="tablet">Планшет</option>
+                <option value="speaker">Портативна колонка</option>
+              </select>
+            </p>
+
+            <p class="form__row">
+              <label class="form__label" for="item-price">Ціна, грн:</label>
+              <input class="form__control"
+                type="number"
+                id="item-price"
+                name="price"
+                min="1"
+                max="500000"
+                step="0.01"
+                inputmode="decimal"
+                required
+                aria-describedby="item-price-hint">
+            </p>
+            <p class="form__hint" id="item-price-hint">
+              Орієнтовна ціна від 1 до 500 000 грн, до двох знаків після коми.
+            </p>
+
+            <p class="form__row">
+              <label class="form__label" for="item-release-date">Дата випуску:</label>
+              <input class="form__control"
+                type="date"
+                id="item-release-date"
+                name="releaseDate"
+                min="2020-01-01"
+                max="2027-12-31"
+                required
+                aria-describedby="item-release-date-hint">
+            </p>
+            <p class="form__hint" id="item-release-date-hint">
+              Дата у діапазоні від 2020-01-01 до 2027-12-31.
+            </p>
+
+            <p class="form__row">
+              <label class="form__label" for="item-specs">Ключові характеристики:</label>
+              <input class="form__control"
+                type="text"
+                id="item-specs"
+                name="specs"
+                required
+                minlength="5"
+                maxlength="200"
+                aria-describedby="item-specs-hint">
+            </p>
+            <p class="form__hint" id="item-specs-hint">
+              Короткий перелік параметрів (екран, пам’ять, акумулятор), від 5 до 200 символів.
+            </p>
+          </fieldset>
+
+          <fieldset class="form__group">
+            <legend class="form__legend">Медіа, опис і наявність</legend>
+
+            <p class="form__row">
+              <label class="form__label" for="item-image">Зображення пристрою:</label>
+              <input class="form__control"
+                type="file"
+                id="item-image"
+                name="image"
+                accept="image/webp,image/png,image/jpeg"
+                aria-describedby="item-image-hint">
+            </p>
+            <p class="form__hint" id="item-image-hint">Необов’язково. Оберіть файл зображення у форматі WebP, PNG або JPEG.</p>
+
+            <p class="form__row">
+              <label class="form__label" for="item-description">Опис пристрою:</label><br>
+              <textarea class="form__control"
+                id="item-description"
+                name="description"
+                rows="4"
+                cols="50"
+                maxlength="1000"
+                aria-describedby="item-description-hint"></textarea>
+            </p>
+            <p class="form__hint" id="item-description-hint">Необов’язково, до 1000 символів.</p>
+
+            <p class="form__row form__row--check">
+              <input class="form__check"
+                type="checkbox"
+                id="item-in-stock"
+                name="inStock"
+                value="true">
+              <label class="form__check-label" for="item-in-stock">Є в наявності</label>
+            </p>
+          </fieldset>
+
+          <p class="form__actions">
+            <button class="button button--primary" type="submit">Додати</button>
+            <button class="button button--secondary" type="reset">Очистити</button>
+          </p>
+        </form>
+      </section>
+    </main>
+
+    <footer id="contacts" class="site-footer">
+      <h2 class="site-footer__title">Контакти</h2>
+      <address class="author-contacts">
+        <p><strong>Автор:</strong> Тарасенко Станіслав Віталійович, студент гр. ІН-42/2 (СумДУ)</p>
+        <p>
+          <strong>Email:</strong>
+          <a href="mailto:tarasenkolive228@gmail.com">tarasenkolive228@gmail.com</a>
+        </p>
+        <p>
+          <strong>GitHub:</strong>
+          <a href="https://github.com/FYZRS/web-lab-5">github.com/FYZRS/web-lab-5</a>
+        </p>
+      </address>
+      <p>
+        <a class="site-footer__link" href="admin.html" aria-current="page">Адміністрування</a>
+      </p>
+      <p>
+        <a class="site-footer__link" href="#top">Повернутися до початку сторінки</a>
+      </p>
+      <p class="site-footer__copy">
+        <small>
+          &copy; <time datetime="2026">2026</time> TechCatalog — Лабораторна робота №5,
+          «Клієнтські технології Web-програмування».
+        </small>
+      </p>
+    </footer>
+  </body>
+</html>

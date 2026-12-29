@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      name="description"
+      content="Форма редагування запису Samsung Galaxy S24 у навчальному інтерфейсі адміністрування TechCatalog.">
+    <meta name="author" content="Тарасенко Станіслав Віталійович">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="css/main.css">
+    <title>Редагування: Samsung Galaxy S24 — TechCatalog</title>
+  </head>
+  <body id="top">
+    <header class="site-header">
+      <p class="site-brand"><strong>TechCatalog</strong> — каталог гаджетів та техніки (Варіант 9)</p>
+      <nav class="site-nav" aria-label="Основна навігація">
+        <ul class="site-nav__list">
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="details.html">Деталі пристрою</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="about.html">Про проєкт</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content" class="site-main">
+      <nav class="breadcrumbs" aria-label="Хлібні крихти">
+        <ol class="breadcrumbs__list">
+          <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="admin.html">Адміністрування</a></li>
+          <li class="breadcrumbs__item" aria-current="page">Редагування: Samsung Galaxy S24</li>
+        </ol>
+      </nav>
+
+      <p><a class="site-footer__link" href="admin.html">Повернутися до адміністрування</a></p>
+
+      <h1>Редагування: Samsung Galaxy S24</h1>
+      <p class="site-tagline">
+        Та сама структура форми, що й на сторінці додавання, але поля попередньо заповнені
+        поточними даними моделі <code>device-1</code>. Ідентифікатор запису передається
+        прихованим полем <code>name="id"</code>; кнопка «Скасувати зміни» повертає саме ці
+        початкові значення.
+      </p>
+
+      <section id="edit-device" class="content-section" aria-labelledby="edit-device-heading">
+        <h2 id="edit-device-heading">Параметри пристрою</h2>
+
+        <form class="form" id="device-edit-form" action="admin-edit.html" method="get" autocomplete="off">
+          <input type="hidden" name="id" value="device-1">
+
+          <fieldset class="form__group">
+            <legend class="form__legend">Основні дані</legend>
+
+            <p class="form__row">
+              <label class="form__label" for="item-title">Назва пристрою:</label>
+              <input class="form__control"
+                type="text"
+                id="item-title"
+                name="title"
+                required
+                minlength="2"
+                maxlength="100"
+                aria-describedby="item-title-hint" value="Samsung Galaxy S24">
+            </p>
+            <p class="form__hint" id="item-title-hint">Обов’язкове поле, від 2 до 100 символів.</p>
+
+            <p class="form__row">
+              <label class="form__label" for="item-model">Код моделі:</label>
+              <input class="form__control"
+                type="text"
+                id="item-model"
+                name="modelCode"
+                required
+                pattern="[A-Z]{2,3}-[A-Z0-9]{3,6}"
+                aria-describedby="item-model-hint" value="SM-S921B">
+            </p>
+            <p class="form__hint" id="item-model-hint">
+              Формат: 2–3 великі латинські літери, дефіс і 3–6 великих латинських літер або
+              цифр, наприклад SM-S921B.
+            </p>
+
+            <p class="form__row">
+              <label class="form__label" for="item-category">Категорія:</label>
+              <select class="form__control" id="item-category" name="category" required>
+                <option value="">Оберіть категорію</option>
+                <option value="smartphone" selected>Смартфон</option>
+                <option value="laptop">Ноутбук</option>
+                <option value="headphones">Навушники</option>
+                <option value="smartwatch">Смартгодинник</option>
+                <option value="tablet">Планшет</option>
+                <option value="speaker">Портативна колонка</option>
+              </select>
+            </p>
+
+            <p class="form__row">
+              <label class="form__label" for="item-price">Ціна, грн:</label>
+              <input class="form__control"
+                type="number"
+                id="item-price"
+                name="price"
+                min="1"
+                max="500000"
+                step="0.01"
+                inputmode="decimal"
+                required
+                aria-describedby="item-price-hint" value="32999.00">
+            </p>
+            <p class="form__hint" id="item-price-hint">
+              Орієнтовна ціна від 1 до 500 000 грн, до двох знаків після коми.
+            </p>
+
+            <p class="form__row">
+              <label class="form__label" for="item-release-date">Дата випуску:</label>
+              <input class="form__control"
+                type="date"
+                id="item-release-date"
+                name="releaseDate"
+                min="2020-01-01"
+                max="2027-12-31"
+                required
+                aria-describedby="item-release-date-hint" value="2024-01-15">
+            </p>
+            <p class="form__hint" id="item-release-date-hint">
+              Дата у діапазоні від 2020-01-01 до 2027-12-31.
+            </p>
+
+            <p class="form__row">
+              <label class="form__label" for="item-specs">Ключові характеристики:</label>
+              <input class="form__control"
+                type="text"
+                id="item-specs"
+                name="specs"
+                required
+                minlength="5"
+                maxlength="200"
+                aria-describedby="item-specs-hint" value="6,2&quot; AMOLED 120 Гц, 8 ГБ ОЗП, 256 ГБ ПЗП, 4000 мА·год, IP68">
+            </p>
+            <p class="form__hint" id="item-specs-hint">
+              Короткий перелік параметрів (екран, пам’ять, акумулятор), від 5 до 200 символів.
+            </p>
+          </fieldset>
+
+          <fieldset class="form__group">
+            <legend class="form__legend">Медіа, опис і наявність</legend>
+
+            <p class="form__row">
+              <label class="form__label" for="item-image">Зображення пристрою:</label>
+              <input class="form__control"
+                type="file"
+                id="item-image"
+                name="image"
+                accept="image/webp,image/png,image/jpeg"
+                aria-describedby="item-image-hint">
+            </p>
+            <p class="form__hint" id="item-image-hint">Необов’язково. Поточне зображення: images/galaxy-s24-400.png (поле file не можна заповнити автоматично з міркувань безпеки браузера). Допустимі формати: WebP, PNG або JPEG.</p>
+
+            <p class="form__row">
+              <label class="form__label" for="item-description">Опис пристрою:</label><br>
+              <textarea class="form__control"
+                id="item-description"
+                name="description"
+                rows="4"
+                cols="50"
+                maxlength="1000"
+                aria-describedby="item-description-hint">Компактний флагманський смартфон із яскравим екраном, потрійною камерою та вологозахистом корпусу для щоденної роботи й мобільної зйомки.</textarea>
+            </p>
+            <p class="form__hint" id="item-description-hint">Необов’язково, до 1000 символів.</p>
+
+            <p class="form__row form__row--check">
+              <input class="form__check"
+                type="checkbox"
+                id="item-in-stock"
+                name="inStock"
+                value="true" checked>
+              <label class="form__check-label" for="item-in-stock">Є в наявності</label>
+            </p>
+          </fieldset>
+
+          <p class="form__actions">
+            <button class="button button--primary" type="submit">Зберегти зміни</button>
+            <button class="button button--secondary" type="reset">Скасувати зміни</button>
+          </p>
+        </form>
+      </section>
+    </main>
+
+    <footer id="contacts" class="site-footer">
+      <h2 class="site-footer__title">Контакти</h2>
+      <address class="author-contacts">
+        <p><strong>Автор:</strong> Тарасенко Станіслав Віталійович, студент гр. ІН-42/2 (СумДУ)</p>
+        <p>
+          <strong>Email:</strong>
+          <a href="mailto:tarasenkolive228@gmail.com">tarasenkolive228@gmail.com</a>
+        </p>
+        <p>
+          <strong>GitHub:</strong>
+          <a href="https://github.com/FYZRS/web-lab-5">github.com/FYZRS/web-lab-5</a>
+        </p>
+      </address>
+      <p>
+        <a class="site-footer__link" href="admin.html">Адміністрування</a>
+      </p>
+      <p>
+        <a class="site-footer__link" href="#top">Повернутися до початку сторінки</a>
+      </p>
+      <p class="site-footer__copy">
+        <small>
+          &copy; <time datetime="2026">2026</time> TechCatalog — Лабораторна робота №5,
+          «Клієнтські технології Web-програмування».
+        </small>
+      </p>
+    </footer>
+  </body>
+</html>
