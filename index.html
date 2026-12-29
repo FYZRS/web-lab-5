@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      name="description"
+      content="Каталог гаджетів та техніки TechCatalog: 6 моделей електронних пристроїв, форма фільтрів та перехід до детального опису.">
+    <meta name="author" content="Тарасенко Станіслав Віталійович">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="css/main.css">
+    <title>Каталог пристроїв — TechCatalog</title>
+  </head>
+  <body id="top">
+    <header class="site-header">
+      <p class="site-brand"><strong>TechCatalog</strong> — каталог гаджетів та техніки (Варіант 9)</p>
+      <nav class="site-nav" aria-label="Основна навігація">
+        <ul class="site-nav__list">
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html" aria-current="page">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="details.html">Деталі пристрою</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="about.html">Про проєкт</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content" class="site-main">
+      <h1>Каталог гаджетів та техніки</h1>
+      <p class="site-tagline">
+        Багатосторінковий семантичний каталог HTML5 із таблицею стилів CSS на дизайн-токенах та світлою і темною темами. Натисніть на назву пристрою,
+        щоб відкрити сторінку з повним описом, характеристиками та таблицею модифікацій.
+      </p>
+
+      <nav class="page-nav" aria-label="На цій сторінці">
+        <ul class="page-nav__list">
+          <li class="page-nav__item"><a class="page-nav__link" href="#filters">Фільтри</a></li>
+          <li class="page-nav__item"><a class="page-nav__link" href="#catalog">Каталог пристроїв</a></li>
+          <li class="page-nav__item"><a class="page-nav__link" href="#summary">Коротке зведення</a></li>
+          <li class="page-nav__item"><a class="page-nav__link" href="#contacts">Контакти</a></li>
+        </ul>
+      </nav>
+
+      <section id="filters" class="content-section filters-section" aria-labelledby="filters-heading">
+        <h2 id="filters-heading">Фільтри каталогу</h2>
+        <p>
+          Форма підготовлена для підключення клієнтської фільтрації та сортування у наступних
+          лабораторних роботах.
+        </p>
+
+        <form class="form filter-form" action="#catalog" method="get">
+          <fieldset class="form__group">
+            <legend class="form__legend">Параметри відбору пристроїв</legend>
+
+            <p class="form__row">
+              <label class="form__label" for="search-query">Пошук за назвою або характеристикою:</label>
+              <input class="form__control"
+                type="search"
+                id="search-query"
+                name="q"
+                placeholder="Наприклад, Galaxy або M3">
+            </p>
+
+            <p class="form__row">
+              <label class="form__label" for="category-filter">Тип пристрою:</label>
+              <select class="form__control" id="category-filter" name="category">
+                <option value="">Усі категорії</option>
+                <option value="smartphone">Смартфон</option>
+                <option value="laptop">Ноутбук</option>
+                <option value="headphones">Навушники</option>
+                <option value="smartwatch">Смартгодинник</option>
+                <option value="tablet">Планшет</option>
+                <option value="speaker">Портативна колонка</option>
+              </select>
+            </p>
+
+            <p class="form__row">
+              <label class="form__label" for="max-price">Максимальна ціна (грн):</label>
+              <input class="form__control"
+                type="number"
+                id="max-price"
+                name="maxPrice"
+                min="0"
+                max="200000"
+                step="500"
+                placeholder="Наприклад, 40000">
+            </p>
+
+            <p class="form__row">
+              <label class="form__label" for="sort-by">Сортування:</label>
+              <select class="form__control" id="sort-by" name="sort">
+                <option value="default">За замовчуванням</option>
+                <option value="price-asc">Ціна: за зростанням</option>
+                <option value="price-desc">Ціна: за спаданням</option>
+                <option value="date-desc">Дата випуску: спочатку новіші</option>
+              </select>
+            </p>
+
+            <p class="form__row form__row--check">
+              <input class="form__check" type="checkbox" id="in-stock-only" name="inStock" value="true">
+              <label class="form__check-label" for="in-stock-only">Лише пристрої в наявності</label>
+            </p>
+
+            <p class="form__actions">
+              <button class="button button--primary" type="submit">Застосувати фільтри</button>
+              <button class="button button--secondary" type="reset">Скинути</button>
+            </p>
+          </fieldset>
+        </form>
+      </section>
+
+      <section id="catalog" class="content-section catalog-section" aria-labelledby="catalog-heading">
+        <h2 id="catalog-heading">Каталог пристроїв</h2>
+        <p>
+          У колекції представлено 6 моделей різних категорій (ціни наведені орієнтовно як
+          навчальні дані для майбутнього REST API).
+        </p>
+
+        <ul class="device-list">
+          <li class="device-list__item">
+            <article
+              class="device-card"
+              id="device-1"
+              data-category="smartphone"
+              data-price="32999"
+              data-in-stock="true"
+            >
+              <h3 class="device-card__title"><a class="device-card__link" href="details.html">Samsung Galaxy S24</a></h3>
+              <figure class="device-card__figure">
+                <picture>
+                  <source
+                    type="image/webp"
+                    srcset="images/galaxy-s24-400.webp 400w, images/galaxy-s24-800.webp 800w"
+                    sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 320px">
+                  <img class="device-card__image"
+                    src="images/galaxy-s24-400.png"
+                    srcset="images/galaxy-s24-400.png 400w, images/galaxy-s24-800.png 800w"
+                    sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 320px"
+                    width="320"
+                    height="240"
+                    alt="Смартфон Samsung Galaxy S24 світло-блакитного кольору, вигляд передньої та задньої панелей"
+                    fetchpriority="high">
+                </picture>
+                <figcaption class="device-card__caption">Флагманська серія Samsung 2024 року (базова версія 8/256 ГБ)</figcaption>
+              </figure>
+              <dl class="device-card__meta">
+                <dt class="device-card__term">Категорія</dt>
+                <dd class="device-card__value device-card__badge" data-category="smartphone">Смартфон</dd>
+                <dt class="device-card__term">Орієнтовна ціна</dt>
+                <dd class="device-card__value device-card__price"><data value="32999">32 999 грн</data></dd>
+                <dt class="device-card__term">Дата випуску</dt>
+                <dd class="device-card__value"><time datetime="2024-01">січень 2024</time></dd>
+                <dt class="device-card__term">Ключові характеристики</dt>
+                <dd class="device-card__value">6,2&quot; AMOLED 120 Гц, 8 ГБ ОЗП, 256 ГБ ПЗП, 4000 мА·год, IP68</dd>
+                <dt class="device-card__term">Наявність</dt>
+                <dd class="device-card__value status-badge" data-in-stock="true">Є в наявності</dd>
+              </dl>
+              <p class="device-card__description">
+                Компактний флагманський смартфон із яскравим екраном, потрійною камерою та
+                вологозахистом корпусу для щоденної роботи й мобільної зйомки.
+              </p>
+            </article>
+          </li>
+
+          <li class="device-list__item">
+            <article
+              class="device-card"
+              id="device-2"
+              data-category="laptop"
+              data-price="51999"
+              data-in-stock="true"
+            >
+              <h3 class="device-card__title"><a class="device-card__link" href="details.html">Apple MacBook Air 13 (M3)</a></h3>
+              <figure class="device-card__figure">
+                <picture>
+                  <source
+                    type="image/webp"
+                    srcset="images/macbook-air-m3-400.webp 400w, images/macbook-air-m3-800.webp 800w"
+                    sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 320px">
+                  <img class="device-card__image"
+                    src="images/macbook-air-m3-400.png"
+                    srcset="images/macbook-air-m3-400.png 400w, images/macbook-air-m3-800.png 800w"
+                    sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 320px"
+                    width="320"
+                    height="240"
+                    alt="Відкритий сріблястий ноутбук Apple MacBook Air 13 із бірюзовим візерунком на екрані"
+                    loading="lazy">
+                </picture>
+                <figcaption class="device-card__caption">Ультрабук Apple із чипом M3, випущений у березні 2024 року</figcaption>
+              </figure>
+              <dl class="device-card__meta">
+                <dt class="device-card__term">Категорія</dt>
+                <dd class="device-card__value device-card__badge" data-category="laptop">Ноутбук</dd>
+                <dt class="device-card__term">Орієнтовна ціна</dt>
+                <dd class="device-card__value device-card__price"><data value="51999">51 999 грн</data></dd>
+                <dt class="device-card__term">Дата випуску</dt>
+                <dd class="device-card__value"><time datetime="2024-03">березень 2024</time></dd>
+                <dt class="device-card__term">Ключові характеристики</dt>
+                <dd class="device-card__value">13,6&quot; Liquid Retina, чип M3, 8 ГБ ОЗП, 256 ГБ SSD, безшумне охолодження</dd>
+                <dt class="device-card__term">Наявність</dt>
+                <dd class="device-card__value status-badge" data-in-stock="true">Є в наявності</dd>
+              </dl>
+              <p class="device-card__description">
+                Тонкий і легкий ультрабук для програмування, навчання та офісних завдань із
+                високою енергоефективністю та тривалою автономною роботою.
+              </p>
+            </article>
+          </li>
+
+          <li class="device-list__item">
+            <article
+              class="device-card"
+              id="device-3"
+              data-category="headphones"
+              data-price="14999"
+              data-in-stock="true"
+            >
+              <h3 class="device-card__title"><a class="device-card__link" href="details.html">Sony WH-1000XM5</a></h3>
+              <figure class="device-card__figure">
+                <picture>
+                  <source
+                    type="image/webp"
+                    srcset="images/sony-wh1000xm5-400.webp 400w, images/sony-wh1000xm5-800.webp 800w"
+                    sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 320px">
+                  <img class="device-card__image"
+                    src="images/sony-wh1000xm5-400.png"
+                    srcset="images/sony-wh1000xm5-400.png 400w, images/sony-wh1000xm5-800.png 800w"
+                    sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 320px"
+                    width="320"
+                    height="240"
+                    alt="Повнорозмірні бездротові навушники Sony WH-1000XM5 світло-бежевого кольору"
+                    loading="lazy">
+                </picture>
+                <figcaption class="device-card__caption">Аудіогарнітура з адаптивним шумозаглушенням ANC та кодеком LDAC</figcaption>
+              </figure>
+              <dl class="device-card__meta">
+                <dt class="device-card__term">Категорія</dt>
+                <dd class="device-card__value device-card__badge" data-category="headphones">Навушники</dd>
+                <dt class="device-card__term">Орієнтовна ціна</dt>
+                <dd class="device-card__value device-card__price"><data value="14999">14 999 грн</data></dd>
+                <dt class="device-card__term">Дата випуску</dt>
+                <dd class="device-card__value"><time datetime="2022-05">травень 2022</time></dd>
+                <dt class="device-card__term">Ключові характеристики</dt>
+                <dd class="device-card__value">Bluetooth 5.2, активне шумозаглушення ANC, LDAC, до 30 год роботи</dd>
+                <dt class="device-card__term">Наявність</dt>
+                <dd class="device-card__value status-badge" data-in-stock="true">Є в наявності</dd>
+              </dl>
+              <p class="device-card__description">
+                Бездротові повнорозмірні навушники з адаптивним шумозаглушенням, зручними
+                амбушурами та якісною передачею голосу під час дзвінків.
+              </p>
+            </article>
+          </li>
+
+          <li class="device-list__item">
+            <article
+              class="device-card"
+              id="device-4"
+              data-category="smartwatch"
+              data-price="17499"
+              data-in-stock="false"
+            >
+              <h3 class="device-card__title"><a class="device-card__link" href="details.html">Apple Watch Series 9</a></h3>
+              <figure class="device-card__figure">
+                <picture>
+                  <source
+                    type="image/webp"
+                    srcset="images/apple-watch-s9-400.webp 400w, images/apple-watch-s9-800.webp 800w"
+                    sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 320px">
+                  <img class="device-card__image"
+                    src="images/apple-watch-s9-400.png"
+                    srcset="images/apple-watch-s9-400.png 400w, images/apple-watch-s9-800.png 800w"
+                    sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 320px"
+                    width="320"
+                    height="240"
+                    alt="Смартгодинник Apple Watch Series 9 у темному корпусі з чорним ремінцем та синім циферблатом"
+                    loading="lazy">
+                </picture>
+                <figcaption class="device-card__caption">Модель із корпусом 45 мм, захистом WR50 та чипом S9</figcaption>
+              </figure>
+              <dl class="device-card__meta">
+                <dt class="device-card__term">Категорія</dt>
+                <dd class="device-card__value device-card__badge" data-category="smartwatch">Смартгодинник</dd>
+                <dt class="device-card__term">Орієнтовна ціна</dt>
+                <dd class="device-card__value device-card__price"><data value="17499">17 499 грн</data></dd>
+                <dt class="device-card__term">Дата випуску</dt>
+                <dd class="device-card__value"><time datetime="2023-09">вересень 2023</time></dd>
+                <dt class="device-card__term">Ключові характеристики</dt>
+                <dd class="device-card__value">Корпус 45 мм, OLED Always-On, чип S9, NFC, GPS, WR50</dd>
+                <dt class="device-card__term">Наявність</dt>
+                <dd class="device-card__value status-badge" data-in-stock="false">Немає в наявності</dd>
+              </dl>
+              <p class="device-card__description">
+                Смартгодинник для відстеження фізичної активності, пульсу й сну з підтримкою
+                жесту подвійного дотику та безконтактної оплати.
+              </p>
+            </article>
+          </li>
+
+          <li class="device-list__item">
+            <article
+              class="device-card"
+              id="device-5"
+              data-category="tablet"
+              data-price="31999"
+              data-in-stock="true"
+            >
+              <h3 class="device-card__title"><a class="device-card__link" href="details.html">Samsung Galaxy Tab S9</a></h3>
+              <figure class="device-card__figure">
+                <picture>
+                  <source
+                    type="image/webp"
+                    srcset="images/galaxy-tab-s9-400.webp 400w, images/galaxy-tab-s9-800.webp 800w"
+                    sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 320px">
+                  <img class="device-card__image"
+                    src="images/galaxy-tab-s9-400.png"
+                    srcset="images/galaxy-tab-s9-400.png 400w, images/galaxy-tab-s9-800.png 800w"
+                    sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 320px"
+                    width="320"
+                    height="240"
+                    alt="Планшет Samsung Galaxy Tab S9 у чорній рамці з фіолетово-рожевою заставкою на екрані"
+                    loading="lazy">
+                </picture>
+                <figcaption class="device-card__caption">11-дюймовий планшет для навчання та мультимедіа (IP68)</figcaption>
+              </figure>
+              <dl class="device-card__meta">
+                <dt class="device-card__term">Категорія</dt>
+                <dd class="device-card__value device-card__badge" data-category="tablet">Планшет</dd>
+                <dt class="device-card__term">Орієнтовна ціна</dt>
+                <dd class="device-card__value device-card__price"><data value="31999">31 999 грн</data></dd>
+                <dt class="device-card__term">Дата випуску</dt>
+                <dd class="device-card__value"><time datetime="2023-08">серпень 2023</time></dd>
+                <dt class="device-card__term">Ключові характеристики</dt>
+                <dd class="device-card__value">11&quot; Dynamic AMOLED 2X 120 Гц, стилус S Pen у комплекті, IP68, 8400 мА·год</dd>
+                <dt class="device-card__term">Наявність</dt>
+                <dd class="device-card__value status-badge" data-in-stock="true">Є в наявності</dd>
+              </dl>
+              <p class="device-card__description">
+                Планшет із підтримкою електронного пера для конспектів, схем, читання технічної
+                літератури та перегляду мультимедіа.
+              </p>
+            </article>
+          </li>
+
+          <li class="device-list__item">
+            <article
+              class="device-card"
+              id="device-6"
+              data-category="speaker"
+              data-price="6499"
+              data-in-stock="true"
+            >
+              <h3 class="device-card__title"><a class="device-card__link" href="details.html">JBL Charge 5</a></h3>
+              <figure class="device-card__figure">
+                <picture>
+                  <source
+                    type="image/webp"
+                    srcset="images/jbl-charge-5-400.webp 400w, images/jbl-charge-5-800.webp 800w"
+                    sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 320px">
+                  <img class="device-card__image"
+                    src="images/jbl-charge-5-400.png"
+                    srcset="images/jbl-charge-5-400.png 400w, images/jbl-charge-5-800.png 800w"
+                    sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 320px"
+                    width="320"
+                    height="240"
+                    alt="Чорна циліндрична портативна колонка JBL Charge 5 із логотипом на захисній сітці"
+                    loading="lazy">
+                </picture>
+                <figcaption class="device-card__caption">Вологозахищена акустична система потужністю 40 Вт (IP67)</figcaption>
+              </figure>
+              <dl class="device-card__meta">
+                <dt class="device-card__term">Категорія</dt>
+                <dd class="device-card__value device-card__badge" data-category="speaker">Портативна колонка</dd>
+                <dt class="device-card__term">Орієнтовна ціна</dt>
+                <dd class="device-card__value device-card__price"><data value="6499">6 499 грн</data></dd>
+                <dt class="device-card__term">Дата випуску</dt>
+                <dd class="device-card__value"><time datetime="2021-04">квітень 2021</time></dd>
+                <dt class="device-card__term">Ключові характеристики</dt>
+                <dd class="device-card__value">Потужність 40 Вт, Bluetooth 5.1, IP67, до 20 год роботи, функція Powerbank</dd>
+                <dt class="device-card__term">Наявність</dt>
+                <dd class="device-card__value status-badge" data-in-stock="true">Є в наявності</dd>
+              </dl>
+              <p class="device-card__description">
+                Захищена від води й пилу акустична колонка з насиченим звучанням та вбудованим
+                акумулятором для підзарядки мобільних пристроїв у дорозі.
+              </p>
+            </article>
+          </li>
+        </ul>
+      </section>
+
+      <aside id="summary" class="summary-card" aria-labelledby="summary-heading">
+        <h2 class="summary-card__title" id="summary-heading">Коротке зведення каталогу</h2>
+        <p>
+          Предметна область «Гаджети та техніка» (варіант 9) має зрозумілі категорії для
+          фільтрації й числові ціни для сортування, що зручно відображаються на ресурс
+          <code>/api/devices</code> у майбутньому REST API.
+        </p>
+        <dl class="spec-list catalog-stats">
+          <dt class="spec-list__term">Кількість позицій у каталозі</dt>
+          <dd class="spec-list__value"><data value="6">6 пристроїв</data></dd>
+          <dt class="spec-list__term">У наявності</dt>
+          <dd class="spec-list__value"><data value="5">5 пристроїв</data></dd>
+          <dt class="spec-list__term">Кількість категорій</dt>
+          <dd class="spec-list__value"><data value="6">6 категорій</data></dd>
+          <dt class="spec-list__term">Діапазон цін</dt>
+          <dd class="spec-list__value">від <data value="6499">6 499 грн</data> до <data value="51999">51 999 грн</data></dd>
+        </dl>
+        <p><a href="about.html">Дізнатися більше про проєкт TechCatalog</a></p>
+      </aside>
+    </main>
+
+    <footer id="contacts" class="site-footer">
+      <h2 class="site-footer__title">Контакти</h2>
+      <address class="author-contacts">
+        <p><strong>Автор:</strong> Тарасенко Станіслав Віталійович, студент гр. ІН-42/2 (СумДУ)</p>
+        <p>
+          <strong>Email:</strong>
+          <a href="mailto:tarasenkolive228@gmail.com">tarasenkolive228@gmail.com</a>
+        </p>
+        <p>
+          <strong>GitHub:</strong>
+          <a href="https://github.com/FYZRS/web-lab-5">github.com/FYZRS/web-lab-5</a>
+        </p>
+      </address>
+      <p>
+        <a class="site-footer__link" href="admin.html">Адміністрування</a>
+      </p>
+      <p>
+        <a class="site-footer__link" href="#top">Повернутися до початку сторінки</a>
+      </p>
+      <p class="site-footer__copy">
+        <small>
+          &copy; <time datetime="2026">2026</time> TechCatalog — Лабораторна робота №5,
+          «Клієнтські технології Web-програмування».
+        </small>
+      </p>
+    </footer>
+  </body>
+</html>

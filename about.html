@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      name="description"
+      content="Інформація про навчальний каталог TechCatalog: інструкція користувача, план розвитку, відеоогляд пристрою та відповіді на часті запитання.">
+    <meta name="author" content="Тарасенко Станіслав Віталійович">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="css/main.css">
+    <title>Про проєкт — TechCatalog</title>
+  </head>
+  <body id="top">
+    <header class="site-header">
+      <p class="site-brand"><strong>TechCatalog</strong> — каталог гаджетів та техніки (Варіант 9)</p>
+      <nav class="site-nav" aria-label="Основна навігація">
+        <ul class="site-nav__list">
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="details.html">Деталі пристрою</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="about.html" aria-current="page">Про проєкт</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content" class="site-main">
+      <nav class="breadcrumbs" aria-label="Хлібні крихти">
+        <ol class="breadcrumbs__list">
+          <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="index.html">Каталог</a></li>
+          <li class="breadcrumbs__item" aria-current="page">Про проєкт</li>
+        </ol>
+      </nav>
+
+      <h1>Про проєкт TechCatalog</h1>
+      <p class="site-tagline">
+        <strong>TechCatalog</strong> — навчальний багатосторінковий сайт каталогу гаджетів та
+        техніки (варіант 9), створений у межах курсу «Клієнтські технології Web-програмування»
+        зі спільною таблицею стилів CSS на базі дизайн-токенів (без власного JavaScript). Проєкт демонструє коректну семантику HTML5,
+        багатоформатну роботу із зображеннями, доступні таблиці, вбудоване відео із субтитрами
+        та зручну навігацію.
+      </p>
+
+      <nav class="page-nav" aria-label="На цій сторінці">
+        <ul class="page-nav__list">
+          <li class="page-nav__item"><a class="page-nav__link" href="#how-to-use">Як користуватися каталогом</a></li>
+          <li class="page-nav__item"><a class="page-nav__link" href="#roadmap">Можливості у наступних роботах</a></li>
+          <li class="page-nav__item"><a class="page-nav__link" href="#video-overview">Відеоогляд пристрою</a></li>
+          <li class="page-nav__item"><a class="page-nav__link" href="#faq">Часті запитання</a></li>
+          <li class="page-nav__item"><a class="page-nav__link" href="#sources">Джерела та ліцензії</a></li>
+          <li class="page-nav__item"><a class="page-nav__link" href="#author">Автор проєкту</a></li>
+        </ul>
+      </nav>
+
+      <section id="how-to-use" class="content-section prose" aria-labelledby="how-to-use-heading">
+        <h2 id="how-to-use-heading">Як користуватися каталогом</h2>
+        <ol>
+          <li>Відкрийте головну сторінку <a href="index.html">Каталог</a> через верхнє меню.</li>
+          <li>Ознайомтеся з формою фільтрів і перегляньте список із 6 моделей різних категорій.</li>
+          <li>Натисніть на назву пристрою у картці, щоб перейти до сторінки деталей.</li>
+          <li>
+            На сторінці <a href="details.html">Samsung Galaxy S24</a> вивчіть опис, список
+            визначень і порівняйте доступні модифікації в таблиці.
+          </li>
+          <li>
+            За потреби перегляньте відеоогляд нижче та розгорніть відповіді у блоці частих
+            запитань.
+          </li>
+        </ol>
+      </section>
+
+      <section id="roadmap" class="content-section prose" aria-labelledby="roadmap-heading">
+        <h2 id="roadmap-heading">Можливості, що з’являться в наступних роботах</h2>
+        <ul>
+          <li>Сучасне оформлення за допомогою CSS (Flexbox, Grid та адаптивна верстка).</li>
+          <li>Робоча клієнтська фільтрація за пошуковим запитом, типом, ціною та наявністю.</li>
+          <li>Сортування карток за ціною та датою випуску через JavaScript.</li>
+          <li>Динамічне заповнення сторінки <code>details.html</code> для кожного з 6 пристроїв.</li>
+          <li>Завантаження даних із власного REST API за адресою <code>/api/devices</code>.</li>
+          <li>Форми додавання, редагування та видалення позицій каталогу.</li>
+        </ul>
+      </section>
+
+      <section id="video-overview" class="content-section prose" aria-labelledby="video-overview-heading">
+        <h2 id="video-overview-heading">Відеоогляд пристрою</h2>
+        <p>
+          Короткий слайд-огляд ключових характеристик і модифікацій смартфона
+          <strong>Samsung Galaxy S24</strong> (16 с, без звукової доріжки, із текстовими
+          субтитрами українською мовою).
+        </p>
+        <figure class="media-figure">
+          <video
+            class="media-figure__video"
+            controls
+            width="640"
+            height="360"
+            preload="metadata"
+            poster="images/video-poster.jpg">
+            <source src="media/catalog-overview.webm" type="video/webm">
+            <source src="media/catalog-overview.mp4" type="video/mp4">
+            <track
+              kind="captions"
+              src="media/catalog-overview.uk.vtt"
+              srclang="uk"
+              label="Українська"
+              default>
+            <p>
+              Ваш браузер не підтримує відтворення відео HTML5.
+              <a href="media/catalog-overview.webm">Завантажте відео у форматі WebM</a> або
+              <a href="media/catalog-overview.mp4">у форматі MP4</a>.
+            </p>
+          </video>
+          <figcaption>
+            Навчальний відеоогляд Samsung Galaxy S24: екран, пам’ять, автономність та порівняння
+            чотирьох модифікацій серії (підключено доріжку субтитрів WebVTT).
+          </figcaption>
+        </figure>
+      </section>
+
+      <section id="faq" class="content-section prose" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Часті запитання</h2>
+
+        <details class="faq__item" name="faq" open>
+          <summary class="faq__summary">Чому картки каталогу на цьому етапі ще не вибудовані в багатоколонкову сітку?</summary>
+          <p class="faq__answer">
+            У лабораторній роботі №5 підключено кольори, типографіку, блокову модель, стани
+            елементів і теми без зміни семантичної структури, а компонування у ряди та сітки
+            засобами Flexbox і Grid виконуватиметься у ЛР6–ЛР7.
+          </p>
+        </details>
+
+        <details class="faq__item" name="faq">
+          <summary class="faq__summary">Чому всі картки каталогу зараз відкривають одну сторінку деталей?</summary>
+          <p class="faq__answer">
+            Без JavaScript і сервера статичний сайт демонструє структуру єдиного шаблону
+            <code>details.html</code>. На наступних лабораторних роботах сторінка отримуватиме
+            ідентифікатор пристрою та підставлятиме відповідні дані динамічно.
+          </p>
+        </details>
+
+        <details class="faq__item" name="faq">
+          <summary class="faq__summary">Чи є ціни у каталозі офіційними пропозиціями магазинів?</summary>
+          <p class="faq__answer">
+            Ні, усі ціни наведені орієнтовно як навчальні дані для відпрацювання числових
+            полів, атрибутів <code>&lt;data&gt;</code>, порівняльних таблиць і майбутньої
+            фільтрації.
+          </p>
+        </details>
+
+        <details class="faq__item" name="faq">
+          <summary class="faq__summary">Які браузери підтримують формат відео WebM та групування блоків FAQ?</summary>
+          <p class="faq__answer">
+            Формат WebM (VP8) відтворюється у сучасних версіях Chrome, Edge та Firefox; як
+            додаткове джерело підключено MP4. Атрибут <code>name</code> на елементах
+            <code>&lt;details&gt;</code> забезпечує поведінку акордеона без JavaScript у
+            сучасних браузерах.
+          </p>
+        </details>
+      </section>
+
+      <section id="sources" class="content-section prose" aria-labelledby="sources-heading">
+        <h2 id="sources-heading">Джерела зображень і медіафайлів</h2>
+        <ul>
+          <li>
+            <strong>Фотографії пристроїв</strong> (<code>images/*.png</code>,
+            <code>images/*.webp</code>) — перенесено з навчального архіву ЛР2 та оптимізовано у
+            пари 400×300 і 800×600 у форматах PNG та WebP; використовуються виключно з
+            некомерційною навчальною метою.
+          </li>
+          <li>
+            <strong>Відеоогляд, постер і субтитри</strong>
+            (<code>media/catalog-overview.webm</code>, <code>media/catalog-overview.mp4</code>,
+            <code>media/catalog-overview.uk.vtt</code>, <code>images/video-poster.jpg</code>) —
+            власна навчальна генерація автором проєкту засобами Python (Pillow, OpenCV) без
+            сторонніх аудіозаписів.
+          </li>
+          <li>
+            <strong>Піктограма сайту</strong> (<code>favicon.ico</code>) — власна графічна
+            монограма <em>TC</em> (16×16, 32×32, 48×48 пікселів), створена локально для проєкту.
+          </li>
+        </ul>
+      </section>
+
+      <section id="author" class="content-section prose" aria-labelledby="author-heading">
+        <h2 id="author-heading">Автор проєкту</h2>
+        <address>
+          <p>
+            Виконавець: <strong>Тарасенко Станіслав Віталійович</strong>, студент групи
+            ІН-42/2, Сумський державний університет.
+          </p>
+          <p>
+            Навчальний контакт:
+            <a href="mailto:tarasenkolive228@gmail.com">tarasenkolive228@gmail.com</a>
+          </p>
+          <p>
+            Репозиторій роботи:
+            <a href="https://github.com/FYZRS/web-lab-5">github.com/FYZRS/web-lab-5</a>
+          </p>
+        </address>
+      </section>
+    </main>
+
+    <footer id="contacts" class="site-footer">
+      <h2 class="site-footer__title">Контакти</h2>
+      <address class="author-contacts">
+        <p><strong>Автор:</strong> Тарасенко Станіслав Віталійович, студент гр. ІН-42/2 (СумДУ)</p>
+        <p>
+          <strong>Email:</strong>
+          <a href="mailto:tarasenkolive228@gmail.com">tarasenkolive228@gmail.com</a>
+        </p>
+        <p>
+          <strong>GitHub:</strong>
+          <a href="https://github.com/FYZRS/web-lab-5">github.com/FYZRS/web-lab-5</a>
+        </p>
+      </address>
+      <p>
+        <a class="site-footer__link" href="admin.html">Адміністрування</a>
+      </p>
+      <p>
+        <a class="site-footer__link" href="#top">Повернутися до початку сторінки</a>
+      </p>
+      <p class="site-footer__copy">
+        <small>
+          &copy; <time datetime="2026">2026</time> TechCatalog — Лабораторна робота №5,
+          «Клієнтські технології Web-програмування».
+        </small>
+      </p>
+    </footer>
+  </body>
+</html>
